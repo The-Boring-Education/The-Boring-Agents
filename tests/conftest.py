@@ -17,6 +17,8 @@ from fastapi.testclient import TestClient
 os.environ.setdefault("OPENAI_API_KEY", "test-api-key")
 os.environ.setdefault("ENVIRONMENT", "test")
 os.environ.setdefault("LOG_LEVEL", "WARNING")
+os.environ.setdefault("AGENTS_API_KEY", "test-agents-key")
+os.environ.setdefault("ADMIN_SECRET", "test-admin-secret")
 
 
 # =============================================================================
@@ -33,6 +35,15 @@ def app():
 @pytest.fixture(scope="session")
 def client(app) -> Generator[TestClient, None, None]:
     """Create a test client for API testing."""
+    with TestClient(
+        app, headers={"x-agents-api-key": os.environ["AGENTS_API_KEY"]}
+    ) as test_client:
+        yield test_client
+
+
+@pytest.fixture
+def anonymous_client(app) -> Generator[TestClient, None, None]:
+    """A client without the service API key."""
     with TestClient(app) as test_client:
         yield test_client
 

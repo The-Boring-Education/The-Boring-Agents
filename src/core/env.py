@@ -52,7 +52,6 @@ class EnvironmentManager:
         "LOCAL_API_BASE_URL": "http://localhost:3000",
         "DEV_API_BASE_URL": "https://tbe-dev-git-development-tbe.vercel.app",
         "PROD_API_BASE_URL": "https://www.theboringeducation.com",
-        "ADMIN_SECRET": "TBEAdmin",
         # Server Configuration
         "AGENTS_API_HOST": "0.0.0.0",
         "AGENTS_API_PORT": 8000,

@@ -100,7 +100,6 @@ class AptitudeController:
 
         base_url = self._resolve_upload_v1_url(environment)
         url = f"{base_url}/interview-prep/aptitude/study-guide"
-        print("HERE", config.admin_secret)
 
         try:
             response = requests.post(
@@ -108,7 +107,7 @@ class AptitudeController:
                 json={"topic": topic, "content": content},
                 headers={
                     "Content-Type": "application/json",
-                    "x-admin-secret": config.admin_secret,
+                    "x-admin-secret": config.require_admin_secret(),
                 },
                 timeout=30,
             )
@@ -174,7 +173,7 @@ class AptitudeController:
                 json=upload_payload,
                 headers={
                     "Content-Type": "application/json",
-                    "x-admin-secret": config.admin_secret,
+                    "x-admin-secret": config.require_admin_secret(),
                 },
                 timeout=30,
             )

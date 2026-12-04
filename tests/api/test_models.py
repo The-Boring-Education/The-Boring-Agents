@@ -295,12 +295,6 @@ class TestUploadQuizRequest:
         
         assert request.api_url == "http://localhost:3000"
     
-    def test_default_admin_secret(self, sample_quiz_data):
-        """Test default admin secret."""
-        quiz_output = QuizOutputModel(**sample_quiz_data)
-        request = UploadQuizRequest(quiz=quiz_output)
-        
-        assert request.admin_secret == "TBEAdmin"
 
 
 class TestInterviewCreateSheetRequest:
