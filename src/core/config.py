@@ -54,7 +54,13 @@ class Config(BaseSettings):
     prod_api_base_url: str = Field(
         default="https://www.theboringeducation.com", env="PROD_API_BASE_URL"
     )
-    admin_secret: str = Field(default="TBEAdmin", env="ADMIN_SECRET")
+    # Shared with TBE-Web's ADMIN_SECRET; sent on content pushes. No default: a
+    # guessable fallback would also unlock TBE-Web's admin routes.
+    admin_secret: Optional[str] = Field(default=None, env="ADMIN_SECRET")
+    # Required on every inbound generation/session request (x-agents-api-key).
+    agents_api_key: Optional[str] = Field(default=None, env="AGENTS_API_KEY")
+    # Comma-separated browser origins; empty means no cross-origin browser access.
+    cors_allowed_origins: str = Field(default="", env="CORS_ALLOWED_ORIGINS")
 
     @property
     def api_base_url(self) -> str:
@@ -70,6 +76,17 @@ class Config(BaseSettings):
             "prod": self.prod_api_base_url,
         }
         return url_map.get(env, self.dev_api_base_url)
+
+    @property
+    def cors_origins(self) -> list[str]:
+        """Browser origins allowed to call the API directly."""
+        return [o.strip() for o in self.cors_allowed_origins.split(",") if o.strip()]
+
+    def require_admin_secret(self) -> str:
+        """The secret for pushing content to TBE-Web; raises when it is not configured."""
+        if not self.admin_secret:
+            raise RuntimeError("ADMIN_SECRET is not configured; cannot push to TBE-Web")
+        return self.admin_secret
 
     @property
     def api_v1_url(self) -> str:

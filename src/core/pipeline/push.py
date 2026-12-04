@@ -17,7 +17,7 @@ class PushToDB:
         timeout_seconds: int = 30,
     ):
         self.base_url = (base_url or config.api_v1_url).rstrip("/")
-        self.admin_secret = admin_secret or config.admin_secret
+        self.admin_secret = admin_secret or config.require_admin_secret()
         self.timeout_seconds = timeout_seconds
 
     def push(self, endpoint: str, payload: Dict[str, Any]) -> Dict[str, Any]:

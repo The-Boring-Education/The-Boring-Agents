@@ -285,7 +285,7 @@ class InterviewPrepController:
             api_url = self._resolve_upload_url(payload.environment)
             url = f"{api_url}/api/v1/interview-prep/upload"
 
-            headers = {"x-admin-secret": config.admin_secret, "Content-Type": "application/json"}
+            headers = {"x-admin-secret": config.require_admin_secret(), "Content-Type": "application/json"}
 
             upload_body = {
                 "sessionId": "direct-upload",

@@ -411,7 +411,7 @@ class QuizController:
             api_url = self._resolve_upload_url(payload.environment)
 
             url = f"{api_url}/api/v1/quiz"
-            headers = {"x-admin-secret": config.admin_secret, "Content-Type": "application/json"}
+            headers = {"x-admin-secret": config.require_admin_secret(), "Content-Type": "application/json"}
 
             response = requests.post(url, json=quiz_dict, headers=headers, timeout=30)
 

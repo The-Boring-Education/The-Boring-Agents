@@ -231,13 +231,7 @@
               "name": "Delete a Sheet From Session",
               "request": {
                 "method": "DELETE",
-                "header": [
-                  {
-                    "key": "x-admin-secret",
-                    "value": "TBEAdmin",
-                    "type": "text"
-                  }
-                ],
+                "header": [],
                 "url": {
                   "raw": "{{HOST}}/interview/sessions/{{IP_SESSION_ID}}",
                   "host": [
@@ -501,13 +495,7 @@
               "name": "Delete a Sheet From Session",
               "request": {
                 "method": "DELETE",
-                "header": [
-                  {
-                    "key": "x-admin-secret",
-                    "value": "TBEAdmin",
-                    "type": "text"
-                  }
-                ],
+                "header": [],
                 "url": {
                   "raw": "{{HOST}}/quiz/sessions/{{QUIZ_SESSION_ID}}",
                   "host": [
@@ -547,9 +535,6 @@
         {
           "name": "Create A Quiz",
           "request": {
-            "auth": {
-              "type": "noauth"
-            },
             "method": "POST",
             "header": [
               {
@@ -657,5 +642,25 @@
       },
       "response": []
     }
-  ]
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-agents-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{AGENTS_API_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  }
 }

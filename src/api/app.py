@@ -5,9 +5,10 @@ This is the main API application that handles all requests from the Admin UI.
 All operations are logged comprehensively for monitoring and debugging.
 """
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api.auth import API_KEY_HEADER, require_api_key
 from src.api.logging_config import setup_api_logging
 from src.api.middleware import RequestLoggingMiddleware
 from src.api.routes import (
@@ -17,6 +18,7 @@ from src.api.routes import (
     quiz_router,
     session_router,
 )
+from src.core.config import config
 from src.core.env import get_env_manager
 
 
@@ -41,24 +43,29 @@ def create_app() -> FastAPI:
         description="AI-powered content generation API for The Boring Education platform",
     )
 
-    # Add CORS middleware for admin UI and local testing
+    # The admin UI reaches this API through TBE-Web's server-side proxy, so browsers
+    # only need CORS for origins explicitly listed in CORS_ALLOWED_ORIGINS.
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
+        allow_origins=config.cors_origins,
+        allow_credentials=False,
         allow_methods=["*"],
-        allow_headers=["*"],
+        allow_headers=["Content-Type", API_KEY_HEADER],
     )
 
     # Add request logging middleware
     app.add_middleware(RequestLoggingMiddleware, environment=environment)
 
-    # Include routers
-    app.include_router(quiz_router, prefix="/api/v1")
-    app.include_router(interview_prep_router, prefix="/api/v1")
-    app.include_router(session_router, prefix="/api/v1")
-    app.include_router(aptitude_router, prefix="/api/v1")
-    app.include_router(dsa_router, prefix="/api/v1")
+    # Every feature route needs the service API key; health, ping and root stay open.
+    protected = [Depends(require_api_key)]
+    for router in (
+        quiz_router,
+        interview_prep_router,
+        session_router,
+        aptitude_router,
+        dsa_router,
+    ):
+        app.include_router(router, prefix="/api/v1", dependencies=protected)
 
     # Root API endpoint
     @app.get("/api/v1")

@@ -329,6 +329,9 @@ See `src/core/README.md` for detailed environment variable documentation.
 - `ANTHROPIC_API_KEY` - Anthropic API key
 - `HUGGINGFACE_API_KEY` - HuggingFace API key
 - `ENVIRONMENT` - Environment: `local`, `dev`, or `prod`
+- `AGENTS_API_KEY` - Required on every `/api/v1` route except health/ping, sent as the `x-agents-api-key` header. Optional only when `ENVIRONMENT=local`.
+- `ADMIN_SECRET` - Same value as TBE-Web's `ADMIN_SECRET`; required to push content to TBE-Web. There is no default.
+- `CORS_ALLOWED_ORIGINS` - Comma-separated browser origins allowed to call the API directly (default: none).
 - `LOG_LEVEL` - Logging level: `DEBUG`, `INFO`, `WARNING`, `ERROR`
 - `AGENTS_API_HOST` - API server host (default: `0.0.0.0`)
 - `AGENTS_API_PORT` - API server port (default: `8000`)
